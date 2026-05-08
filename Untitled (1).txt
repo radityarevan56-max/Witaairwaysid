@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WITA AIRLINES - Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="plane-poster">
+  <div class="banner-text">
+    <h2>WITA AIRLINES</h2>
+    <p>Terbang Tinggi Bersama Nusantara</p>
+  </div>
+</header>
+
+<main class="app-viewport">
+  <section id="page1" class="page active">
+    <div class="cultural-card">
+      <h2 class="title">PEMESANAN TIKET</h2>
+      <div class="class-grid">
+        <button id="btn-First" onclick="setKelas('First')">First</button>
+        <button id="btn-Business" onclick="setKelas('Business')">Business</button>
+        <button id="btn-Premium" onclick="setKelas('Premium')">Premium</button>
+        <button id="btn-Ekonomi" class="active" onclick="setKelas('Ekonomi')">Ekonomi</button>
+      </div>
+      <div class="route-display">
+        <div class="route-slot" onclick="openPicker('origin')">
+          <small>DARI</small>
+          <div id="display-origin">JAKARTA (CGK)</div>
+        </div>
+        <div class="plane-icon">✈</div>
+        <div class="route-slot" onclick="openPicker('destination')">
+          <small>TUJUAN</small>
+          <div id="display-destination" style="color: #d4af37;">Pilih Tujuan</div>
+        </div>
+      </div>
+      <div id="priceDisplay" class="price-tag">Silakan pilih rute</div>
+      <button class="btn-gold-bold" onclick="changePage(2)">CARI PENERBANGAN</button>
+    </div>
+  </section>
+
+  <section id="page2" class="page">
+    <div class="cultural-card">
+      <h2 class="title">PILIH KURSI</h2>
+      <div class="seat-grid" id="seatGrid"></div>
+      <div class="footer-info">
+        <p>Kursi: <strong id="lblSelectedSeat">-</strong></p>
+        <button class="btn-gold-bold" id="btnToPay" disabled onclick="prosesBayar()">BAYAR TIKET</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pageSuccess" class="page">
+    <div class="success-container">
+      <div class="checkmark-circle">✓</div>
+      <h1>TIKET TERBIT!</h1>
+      <div class="ticket-box">
+        <div class="ticket-row"><span>RUTE</span><p id="t-rute">-</p></div>
+        <div class="ticket-row"><span>KELAS</span><p id="t-kelas">-</p></div>
+        <div class="ticket-row"><span>NOMOR KURSI</span><p id="t-seat" class="gold-text">-</p></div>
+      </div>
+      <button class="btn-gold-bold" onclick="resetApp()">PESAN LAGI</button>
+    </div>
+  </section>
+</main>
+
+<div id="culturalPicker" class="picker-overlay">
+  <div class="picker-card">
+    <div class="picker-header">
+      <input type="text" id="routeSearch" placeholder="Cari rute..." onkeyup="filterRute()">
+      <span onclick="closePicker()" style="cursor:pointer; color:white; font-size:30px;">&times;</span>
+    </div>
+    <div id="optionsList" class="picker-options"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

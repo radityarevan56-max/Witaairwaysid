@@ -1,0 +1,50 @@
+:root { --biru: #05192d; --emas: #d4af37; }
+body { margin: 0; background: var(--biru); font-family: 'Arial Black', sans-serif; }
+
+.plane-poster {
+  height: 150px;
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.ibb.co/vzP6W6p/Screenshot-20260506-183551-Airline-Simulator.jpg');
+  background-size: cover; background-position: center; border-bottom: 4px solid var(--emas);
+  display: flex; align-items: center; justify-content: center; color: white;
+}
+
+.cultural-card {
+  background: white; width: 85%; max-width: 400px; margin: 20px auto;
+  border-radius: 15px; padding: 20px; border: 1px solid var(--emas); color: #333;
+}
+
+.btn-gold-bold {
+  width: 100%; background: var(--emas); color: white; border: none; padding: 18px;
+  border-radius: 10px; font-weight: 900; font-size: 16px; text-transform: uppercase;
+  cursor: pointer; box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-gold-bold:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; }
+
+.success-container {
+  background: white; width: 85%; max-width: 400px; margin: 40px auto;
+  border-radius: 20px; padding: 30px; text-align: center; color: #333;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.class-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 15px; }
+.class-grid button { padding: 10px; border: 1px solid var(--emas); background: none; color: var(--emas); border-radius: 5px; font-weight: bold; }
+.class-grid button.active { background: var(--emas); color: white; }
+
+.route-display { display: flex; align-items: center; justify-content: space-between; background: #f4f4f4; padding: 10px; border-radius: 8px; margin: 15px 0; cursor: pointer; }
+.seat-grid { display: grid; grid-template-columns: 1fr 1fr 30px 1fr 1fr; gap: 8px; margin: 20px 0; }
+.seat-unit { border: 1px solid #ddd; padding: 10px; text-align: center; border-radius: 5px; cursor: pointer; }
+.seat-unit.selected { background: var(--emas); color: white; }
+
+.price-tag { background: #e7f3ff; padding: 10px; text-align: center; border-radius: 5px; margin-bottom: 15px; font-weight: bold; color: #0056b3; }
+.ticket-box { background: #f9f9f9; padding: 15px; border-left: 5px solid var(--emas); text-align: left; margin: 20px 0; }
+.gold-text { color: var(--emas); font-size: 24px; font-weight: 900; }
+
+.picker-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; }
+.picker-card { background: white; width: 90%; max-width: 350px; border-radius: 10px; overflow: hidden; }
+.picker-header { background: var(--emas); padding: 10px; display: flex; gap: 10px; }
+#routeSearch { flex: 1; padding: 8px; border: none; border-radius: 4px; }
+.picker-options { max-height: 300px; overflow-y: auto; }
+.checkmark-circle { width: 60px; height: 60px; background: #4CAF50; color: white; font-size: 30px; line-height: 60px; border-radius: 50%; margin: 0 auto 15px; }

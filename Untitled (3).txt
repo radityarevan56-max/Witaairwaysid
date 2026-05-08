@@ -1,0 +1,84 @@
+const allRoutes = [
+  {n: "BALI", c: "DPS", p: 1200000}, {n: "SINGAPORE", c: "SIN", p: 2500000},
+  {n: "TOKYO", c: "HND", p: 6000000}, {n: "SURABAYA", c: "SUB", p: 900000},
+  {n: "SYDNEY", c: "SYD", p: 7000000}, {n: "MEDAN", c: "KNO", p: 1500000},
+  {n: "YOGYAKARTA", c: "YIA", p: 850000}, {n: "SURAKARTA", c: "SOC", p: 800000}
+];
+
+let selOrigin = "JAKARTA (CGK)", selDest = "", selSeat = "", kelas = "Ekonomi", basePrice = 0, type = "";
+
+function changePage(n) {
+  if (n === 2 && !selDest) return alert("Pilih Tujuan Dulu!");
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  if (n === 1) document.getElementById('page1').classList.add('active');
+  if (n === 2) { document.getElementById('page2').classList.add('active'); buildSeats(); }
+  if (n === 3) document.getElementById('pageSuccess').classList.add('active');
+}
+
+function buildSeats() {
+  const grid = document.getElementById('seatGrid'); grid.innerHTML = '';
+  let rowCount = (kelas === 'Ekonomi' || kelas === 'Premium') ? 8 : 4;
+  for(let r=1; r<=rowCount; r++) {
+    ['A','B','L','C','D'].forEach(c => {
+      const d = document.createElement('div');
+      if(c === 'L') { d.style.textAlign='center'; d.style.fontSize='10px'; d.innerText = r; }
+      else {
+        d.className = 'seat-unit'; d.innerText = r+c;
+        d.onclick = () => {
+          document.querySelectorAll('.seat-unit').forEach(s => s.classList.remove('selected'));
+          d.classList.add('selected'); selSeat = r+c;
+          document.getElementById('lblSelectedSeat').innerText = selSeat;
+          document.getElementById('btnToPay').disabled = false;
+        };
+      }
+      grid.appendChild(d);
+    });
+  }
+}
+
+function prosesBayar() {
+  document.getElementById('t-rute').innerText = `${selOrigin} ➔ ${selDest}`;
+  document.getElementById('t-kelas').innerText = kelas;
+  document.getElementById('t-seat').innerText = selSeat;
+  changePage(3);
+}
+
+function resetApp() {
+  selDest = ""; selSeat = ""; basePrice = 0;
+  document.getElementById('display-destination').innerText = "Pilih Tujuan";
+  document.getElementById('priceDisplay').innerText = "Silakan pilih rute";
+  document.getElementById('lblSelectedSeat').innerText = "-";
+  document.getElementById('btnToPay').disabled = true;
+  changePage(1);
+}
+
+function openPicker(t) { type = t; document.getElementById('culturalPicker').style.display = 'flex'; renderList(allRoutes); }
+function closePicker() { document.getElementById('culturalPicker').style.display = 'none'; }
+function filterRute() {
+  const k = document.getElementById('routeSearch').value.toUpperCase();
+  renderList(allRoutes.filter(r => r.n.includes(k) || r.c.includes(k)));
+}
+function renderList(data) {
+  const list = document.getElementById('optionsList'); list.innerHTML = '';
+  data.forEach(r => {
+    const d = document.createElement('div'); d.style.padding = "15px"; d.style.borderBottom = "1px solid #eee"; d.style.cursor = "pointer";
+    d.innerHTML = `${r.n} (${r.c})`;
+    d.onclick = () => {
+      if(type === 'origin') { selOrigin = `${r.n} (${r.c})`; document.getElementById('display-origin').innerText = selOrigin; }
+      else { selDest = r.c; basePrice = r.p; document.getElementById('display-destination').innerText = `${r.n} (${r.c})`; updatePrice(); }
+      closePicker();
+    };
+    list.appendChild(d);
+  });
+}
+function setKelas(k) {
+  kelas = k;
+  document.querySelectorAll('.class-grid button').forEach(b => b.classList.remove('active'));
+  document.getElementById('btn-' + k).classList.add('active');
+  updatePrice();
+}
+function updatePrice() {
+  if(!basePrice) return;
+  let mult = (kelas === 'First') ? 8 : (kelas === 'Business') ? 3 : (kelas === 'Premium') ? 1.5 : 1;
+  document.getElementById('priceDisplay').innerText = `Harga ${kelas}: Rp ${(basePrice * mult).toLocaleString()}`;
+}
